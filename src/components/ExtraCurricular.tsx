@@ -1,5 +1,5 @@
 import { Award, Calendar, MapPin, Users, Flame, Trophy, ExternalLink } from "lucide-react";
-import { Card, CardContent, CardTitle } from "@/components/ui/card";
+import { Card, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";

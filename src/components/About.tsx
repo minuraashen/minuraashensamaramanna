@@ -154,7 +154,7 @@ const About = () => {
     hidden:  { opacity: 0, y: 30, rotateX: 15 },
     visible: (i: number) => ({
       opacity: 1, y: 0, rotateX: 0,
-      transition: { type: "spring", stiffness: 80, damping: 15, delay: i * 0.10 }
+      transition: { type: "spring" as const, stiffness: 80, damping: 15, delay: i * 0.10 }
     })
   };
 
