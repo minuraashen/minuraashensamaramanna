@@ -21,6 +21,7 @@ import fiveBandImg       from "@/assets/fivebandeq.png";
 import mlRepoImg         from "@/assets/mechinelearning.png";
 import amrImg            from "@/assets/amr.jpg";
 import kaprukagentImg    from "@/assets/kaprukaagent.png";
+import smeCreditRiskImg  from "@/assets/SME_Credit_risk_predictor.jpg";
 
 const Projects = () => {
   const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
@@ -57,6 +58,20 @@ const Projects = () => {
     },
     {
       id: 2,
+      icon: <Brain className="h-6 w-6 sm:h-7 sm:w-7" />,
+      title: "SME Credit Risk Modeling & Explainable AI (XAI) Pipeline",
+      description: "An end-to-end machine learning system that predicts loan default risk for Sri Lankan small businesses during tough economic conditions by combining repayment habits, economic indicators, and weather stressors into accurate risk scores.",
+      technologies: ["Python", "Scikit-Learn", "CatBoost", "LightGBM", "XGBoost", "SHAP", "Pandas", "NumPy"],
+      myRole: "Built the data processing pipeline using time-based splitting to prevent data leaks. Tested 5 machine learning models across financial, customer behavior, and economic data, finding that CatBoost delivered the highest accuracy. Calibrated the model so predictions reflect reliable real-world default percentages, and used SHAP explainable AI to clearly show the exact reasons behind each loan decision.",
+      status: "Completed",
+      gradient: "from-blue-600 to-emerald-500",
+      githubUrl: "https://github.com/autonomous-accounting/SME-credit-risk-predictor",
+      tags: ["ai-ml"],
+      image: smeCreditRiskImg,
+      featured: false
+    },
+    {
+      id: 3,
       icon: <Cpu className="h-6 w-6" />,
       title: "Exercise Recognition System",
       description: "A context-aware fitness tracker analyzing wristband accelerometer and gyroscope telemetry. Applies supervised learning models to classify workout exercises and count repetitions.",
@@ -70,7 +85,7 @@ const Projects = () => {
       featured: false
     },
     {
-      id: 3,
+      id: 4,
       icon: <Brain className="h-6 w-6" />,
       title: "Kapruka AI Shopping Assistant",
       description: "AI-powered conversational shopping assistant for Kapruka, Sri Lanka's largest e-commerce platform, using Kapruka's public MCP. Lets users discover products, find gifts, check delivery, and complete a full guest checkout — all through natural chat in English or Sinhala, powered by an LLM function-calling loop over Kapruka's MCP tools.",
@@ -85,7 +100,7 @@ const Projects = () => {
       featured: false
     },
     {
-      id: 4,
+      id: 5,
       icon: <Image className="h-6 w-6" />,
       title: "Full-Stack E-Commerce Application",
       description: "A responsive commerce platform using MongoDB, Express.js, React, and Node.js. Incorporates Chakra UI blocks, JWT auth flows, and checkout endpoints.",
@@ -99,7 +114,7 @@ const Projects = () => {
       featured: false
     },
     {
-      id: 5,
+      id: 6,
       icon: <Brain className="h-6 w-6" />,
       title: "Supervised Machine Learning Repository",
       description: "A comprehensive foundation repository compiling ML pipelines, exploratory data analysis templates, and model validation code.",
@@ -113,7 +128,7 @@ const Projects = () => {
       featured: false
     },
     {
-      id: 6,
+      id: 7,
       icon: <Volume2 className="h-6 w-6" />,
       title: "Five-Band Audio Equalizer",
       description: "A complete hardware implementation of an analog five-band audio equalizer. Designed active filters, simulated band responses, and troubleshot circuit gains.",
@@ -128,7 +143,7 @@ const Projects = () => {
       featured: false
     },
     {
-      id: 7,
+      id: 8,
       icon: <Navigation className="h-6 w-6" />,
       title: "Autonomous Mobile Robot (AMR)",
       description: "A modular navigation robot implementing LiDAR slam obstacles detection, closed-loop telemetry, and dynamic motor controls.",
@@ -142,7 +157,7 @@ const Projects = () => {
       featured: false
     },
     {
-      id: 8,
+      id: 9,
       icon: <Mic className="h-6 w-6" />,
       title: "Microphone Preamp with Class AB Amplifier",
       description: "High-fidelity, low-noise audio amplifier featuring thermal compensation circuits and optimized biasing for clear sound delivery.",
