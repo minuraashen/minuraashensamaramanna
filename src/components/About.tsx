@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import { GraduationCap, Award, Users, Target, BookOpen, Calendar } from "lucide-react";
-import wso2Logo from "@/assets/wso2logo.png";
+import ChoreoLabsLogo from "@/assets/Choreo labs.png";
+import EntcLogo from "@/assets/entc_logo.png"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
@@ -98,10 +99,10 @@ const About = () => {
 
   const timelineExperience = [
     {
-      company: "WSO2 LLC",
+      company: "Choreo Labs (Formerly WSO2)",
       role: "Software Engineer Intern (Integration AI Team)",
       period: "Nov 2025 - May 2026",
-      logo: true,
+      logo: ChoreoLabsLogo,
       details: [
         {
           title: "Semantic Search Tool for WSO2 Micro Integrator Copilot",
@@ -117,7 +118,7 @@ const About = () => {
       company: "University of Moratuwa — ENTC Department",
       role: "Department Representative (Semesters 7 & 8)",
       period: "Jun 2026 - Present",
-      logo: false,
+      logo: EntcLogo,
       details: [
         {
           title: "Student Leadership & Departmental Representation",
@@ -133,6 +134,7 @@ const About = () => {
       degree: "B.Sc.(Hons) Electronic and Telecommunication Engineering",
       period: "Feb 2023 - Present",
       grade: "CGPA: 3.93/4.0",
+      logo: EntcLogo,
       achievements: [
         "Dean's List for Semesters 1, 2, 4, and 5",
         "Focused on computer vision, machine learning, and Software Development"
@@ -143,6 +145,7 @@ const About = () => {
       degree: "G.C.E. Advanced Level (Physical Science)",
       period: "2019 - 2022",
       grade: "Z-Score: 2.7031 | 4 A's",
+      logo: null,
       achievements: [
         "District Rank: 1 | Island Rank: 28",
         "A's in Combined Mathematics, Physics, Chemistry, and General English"
@@ -388,10 +391,10 @@ const About = () => {
                 >
                   {timelineExperience.map((item, index) => (
                     <div key={index} className="relative group">
-                      <span className="absolute -left-[39px] sm:-left-[47px] top-1.5 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-background border-2 border-primary flex items-center justify-center text-primary group-hover:scale-110 transition-transform duration-300 shadow-sm shadow-primary/20 overflow-hidden">
+                      <span className="absolute -left-[39px] sm:-left-[47px] top-1.5 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white border-2 border-primary flex items-center justify-center text-primary group-hover:scale-110 transition-transform duration-300 shadow-sm shadow-primary/20 overflow-hidden p-0.5">
                         {item.logo
-                          ? <img src={wso2Logo} alt="WSO2" className="w-full h-full object-cover block" />
-                          : <Users className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                          ? <img src={item.logo} alt={item.company} className="w-full h-full object-contain block" />
+                          : <Users className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-primary" />
                         }
                       </span>
                       <Card className="glass-card border border-border/30 p-6 rounded-3xl hover:border-primary/25 hover:shadow-3d transition-all duration-400">
@@ -431,8 +434,11 @@ const About = () => {
                 >
                   {timelineEducation.map((item, index) => (
                     <div key={index} className="relative group">
-                      <span className="absolute -left-[39px] sm:-left-[47px] top-1.5 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-background border-2 border-primary flex items-center justify-center text-primary group-hover:scale-110 transition-transform duration-300 shadow-sm shadow-primary/20">
-                        <GraduationCap className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                      <span className="absolute -left-[39px] sm:-left-[47px] top-1.5 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white border-2 border-primary flex items-center justify-center text-primary group-hover:scale-110 transition-transform duration-300 shadow-sm shadow-primary/20 overflow-hidden p-0.5">
+                        {item.logo
+                          ? <img src={item.logo} alt={item.institution} className="w-full h-full object-contain block" />
+                          : <GraduationCap className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-primary" />
+                        }
                       </span>
                       <Card className="glass-card border border-border/30 p-6 rounded-3xl hover:border-primary/25 hover:shadow-3d transition-all duration-400">
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">

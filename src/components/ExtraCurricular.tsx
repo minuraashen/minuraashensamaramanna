@@ -8,6 +8,7 @@ import moraSpCupImg from "@/assets/moraspcup.jpeg";
 import tplImg from "@/assets/tpl.jpeg";
 import internEventImg from "@/assets/internevents.jpeg";
 import silliconPulseImg from "@/assets/siliconpulse.jpeg";
+import batchTrip3Img from "@/assets/batchtrip3.jpeg";
 import batchtripImg from "@/assets/batchtrip.jpeg";
 
 interface Activity {
@@ -22,7 +23,6 @@ interface Activity {
   gradient: string;
   link?: string;
   linkText?: string;
-  featured?: boolean;
 }
 
 const ExtraCurricular = () => {
@@ -38,8 +38,7 @@ const ExtraCurricular = () => {
       icon: <Trophy className="h-6 w-6" />,
       gradient: "from-blue-600 to-cyan-500",
       link: "https://www.linkedin.com/feed/update/urn:li:activity:7515351729937321985/",
-      linkText: "View LinkedIn Post",
-      featured: true
+      linkText: "View LinkedIn Post"
     },
     {
       title: "Sillicon Pulse Analog Electronics Competition",
@@ -74,7 +73,17 @@ const ExtraCurricular = () => {
       gradient: "from-blue-500 to-indigo-500"
     },
     {
-      title: "ENTC Batch Trip",
+      title: "ENTC Batch Trip 3.0",
+      category: "Batch Event",
+      description: "Organized and coordinated the ENTC final year batch trip to Trincomalee, managing travel logistics, accommodation, and team activities to create an unforgettable experience for the ENTC '22 batch.",
+      date: "2026",
+      location: "Trincomalee",
+      image: batchTrip3Img,
+      icon: <Users className="h-6 w-6" />,
+      gradient: "from-blue-500 to-indigo-500"
+    },
+    {
+      title: "ENTC 1st Year Batch Trip",
       category: "Batch Event",
       description: "ENTC 1st year batch trip to Riverston, a great experience filled with fun, bonding, and unforgettable memories.",
       date: "2024",
@@ -104,7 +113,7 @@ const ExtraCurricular = () => {
           </motion.div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
           {activities.map((activity, index) => (
             <motion.div
               key={index}
@@ -112,12 +121,12 @@ const ExtraCurricular = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              className={`flex ${activity.featured ? "md:col-span-2" : ""}`}
+              className="flex"
             >
-              <Card className={`glass-card border border-border/30 hover:border-primary/25 hover:shadow-glow transition-all duration-500 group flex justify-between overflow-hidden rounded-3xl w-full ${activity.featured ? "flex-col md:flex-row" : "flex-col"}`}>
+              <Card className="glass-card border border-border/30 hover:border-primary/25 hover:shadow-glow transition-all duration-500 group flex flex-col justify-between overflow-hidden rounded-3xl w-full h-full">
                 
                 {/* Visual Header */}
-                <div className={`relative ${activity.featured ? "h-56 sm:h-64 md:h-auto md:w-1/2" : "h-44 w-full"} bg-gradient-to-br ${activity.gradient} opacity-90 flex-shrink-0 flex items-center justify-center overflow-hidden`}>
+                <div className={`relative h-48 w-full bg-gradient-to-br ${activity.gradient} opacity-90 flex-shrink-0 flex items-center justify-center overflow-hidden`}>
                   <div className="absolute inset-0 bg-grid-pattern opacity-10" />
                   {activity.image ? (
                     <img
@@ -144,7 +153,7 @@ const ExtraCurricular = () => {
                 </div>
 
                 {/* Content */}
-                <div className={`p-6 flex-grow flex flex-col justify-between ${activity.featured ? "md:w-1/2 md:p-8" : ""}`}>
+                <div className="p-6 flex-grow flex flex-col justify-between">
                   <div className="space-y-3">
                     <div className="flex items-center gap-3 text-xs text-muted-foreground font-medium">
                       <span className="flex items-center gap-1">
@@ -157,7 +166,7 @@ const ExtraCurricular = () => {
                       </span>
                     </div>
 
-                    <CardTitle className={`${activity.featured ? "text-xl sm:text-2xl" : "text-lg"} font-heading leading-tight group-hover:text-primary transition-colors font-semibold`}>
+                    <CardTitle className="text-lg font-heading leading-tight group-hover:text-primary transition-colors font-semibold">
                       {activity.title}
                     </CardTitle>
 
@@ -171,7 +180,7 @@ const ExtraCurricular = () => {
                       <Button
                         size="sm"
                         variant="outline"
-                        className="w-full sm:w-auto border-primary text-primary hover:bg-primary hover:text-primary-foreground rounded-full text-xs font-medium transition-colors"
+                        className="w-full border-primary text-primary hover:bg-primary hover:text-primary-foreground rounded-full text-xs font-medium transition-colors"
                         asChild
                       >
                         <a href={activity.link} target="_blank" rel="noopener noreferrer">
