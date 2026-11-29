@@ -22,6 +22,7 @@ import mlRepoImg         from "@/assets/mechinelearning.png";
 import amrImg            from "@/assets/amr.jpg";
 import kaprukagentImg    from "@/assets/kaprukaagent.png";
 import smeCreditRiskImg  from "@/assets/SME_Credit_risk_predictor.jpg";
+import blindDenoisingImg from "@/assets/blind_image_denoising.jpg";
 
 const Projects = () => {
   const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
@@ -87,6 +88,21 @@ const Projects = () => {
     {
       id: 4,
       icon: <Brain className="h-6 w-6" />,
+      title: "Blind Low-Light Image Denoising",
+      description: "A signal-processing and deep learning pipeline for restoring noisy low-light images. Built for the Mora SP Cup 2026 signal processing competition, the solution achieved 31.63 dB PSNR and 0.9195 SSIM — well above the organizer baseline of 24.34 dB and 0.6717 SSIM.",
+      technologies: ["Python", "PyTorch", "NAFNet", "Wavelet Transforms", "NumPy", "OpenCV"],
+      myRole: "Analysed real sensor noise characteristics (Poisson-Gaussian and impulse defects), built a synthetic noise generator, fine-tuned NAFNet-w32 on a 60/40 real/synthetic dataset, and implemented tiled adaptive inference with a classical wavelet fallback for memory-safe full-resolution restoration.",
+      status: "Completed",
+      gradient: "from-indigo-600 to-violet-500",
+      githubUrl: "https://github.com/minuraashen/mora_sp_cup_2026",
+      detailsUrl: "https://www.linkedin.com/feed/update/urn:li:activity:7515351729937321985/",
+      tags: ["ai-ml"],
+      image: blindDenoisingImg,
+      featured: false
+    },
+    {
+      id: 5,
+      icon: <Brain className="h-6 w-6" />,
       title: "Kapruka AI Shopping Assistant",
       description: "AI-powered conversational shopping assistant for Kapruka, Sri Lanka's largest e-commerce platform, using Kapruka's public MCP. Lets users discover products, find gifts, check delivery, and complete a full guest checkout — all through natural chat in English or Sinhala, powered by an LLM function-calling loop over Kapruka's MCP tools.",
       technologies: ["React", "TypeScript", "Vite", "Tailwind CSS", "Kapruka MCP", "OpenRouter", "Groq"],
@@ -100,7 +116,7 @@ const Projects = () => {
       featured: false
     },
     {
-      id: 5,
+      id: 6,
       icon: <Image className="h-6 w-6" />,
       title: "Full-Stack E-Commerce Application",
       description: "A responsive commerce platform using MongoDB, Express.js, React, and Node.js. Incorporates Chakra UI blocks, JWT auth flows, and checkout endpoints.",
@@ -114,7 +130,7 @@ const Projects = () => {
       featured: false
     },
     {
-      id: 6,
+      id: 7,
       icon: <Brain className="h-6 w-6" />,
       title: "Supervised Machine Learning Repository",
       description: "A comprehensive foundation repository compiling ML pipelines, exploratory data analysis templates, and model validation code.",
@@ -128,7 +144,7 @@ const Projects = () => {
       featured: false
     },
     {
-      id: 7,
+      id: 8,
       icon: <Volume2 className="h-6 w-6" />,
       title: "Five-Band Audio Equalizer",
       description: "A complete hardware implementation of an analog five-band audio equalizer. Designed active filters, simulated band responses, and troubleshot circuit gains.",
@@ -143,7 +159,7 @@ const Projects = () => {
       featured: false
     },
     {
-      id: 8,
+      id: 9,
       icon: <Navigation className="h-6 w-6" />,
       title: "Autonomous Mobile Robot (AMR)",
       description: "A modular navigation robot implementing LiDAR slam obstacles detection, closed-loop telemetry, and dynamic motor controls.",
@@ -157,7 +173,7 @@ const Projects = () => {
       featured: false
     },
     {
-      id: 9,
+      id: 10,
       icon: <Mic className="h-6 w-6" />,
       title: "Microphone Preamp with Class AB Amplifier",
       description: "High-fidelity, low-noise audio amplifier featuring thermal compensation circuits and optimized biasing for clear sound delivery.",
